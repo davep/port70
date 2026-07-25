@@ -132,15 +132,11 @@ class GopherURI:
                 selector = ""
             else:
                 path_body = raw_path.removeprefix("/")
-                if not path_body:
-                    item_type = DEFAULT_ITEM_TYPE
-                    selector = ""
-                else:
-                    item_type = path_body[0]
-                    selector = path_body[1:]
+                item_type = path_body[0]
+                selector = path_body[1:]
 
-                    if "\t" in selector and query_str is None:
-                        selector, query_str = selector.split("\t", 1)
+                if "\t" in selector and query_str is None:
+                    selector, query_str = selector.split("\t", 1)
 
             self._item_type = item_type
             self._selector = selector

@@ -109,3 +109,92 @@ def test_gopher_uri_invalid_scheme() -> None:
 def test_gopher_uri_missing_host() -> None:
     with pytest.raises(URIError, match="host is missing or invalid"):
         GopherURI("gopher:///")
+
+
+def test_gopher_uri_clone() -> None:
+    uri1 = GopherURI("gopher://example.com:7070/7/search?python")
+    uri2 = GopherURI(uri1)
+    assert uri2.scheme == uri1.scheme
+    assert uri2.host == uri1.host
+    assert uri2.port == uri1.port
+    assert uri2.item_type == uri1.item_type
+    assert uri2.selector == uri1.selector
+    assert uri2.query == uri1.query
+    assert uri2.path == uri1.path
+
+
+def test_gopher_uri_missing_scheme() -> None:
+    with pytest.raises(URIError, match="URI scheme is missing"):
+        GopherURI("://example.com")
+
+
+def test_gopher_uri_parse_exception() -> None:
+    with pytest.raises(URIError, match="Failed to parse URI"):
+        GopherURI("gopher://example.com:999999999999999999999999/")
+
+
+def test_gopher_uri_from_string_empty() -> None:
+    with pytest.raises(URIError, match="URI cannot be empty"):
+        GopherURI.from_string("")
+    with pytest.raises(URIError, match="URI cannot be empty"):
+        GopherURI.from_string("   ")
+
+
+def test_gopher_uri_without_query() -> None:
+    uri = GopherURI("gopher://example.com/7/search?query=test")
+    clean = uri.without_query
+    assert clean.query is None
+    assert str(clean) == "gopher://example.com/7/search"
+
+
+def test_gopher_uri_parent() -> None:
+    uri = GopherURI("gopher://example.com/1/dir/subdir/page?q=1")
+    parent = uri.parent
+    assert parent.selector == "/dir/subdir"
+    assert parent.query is None
+
+    uri_top = GopherURI("gopher://example.com/1/dir")
+    parent_top = uri_top.parent
+    assert parent_top.selector == "/"
+
+
+def test_gopher_uri_root() -> None:
+    uri = GopherURI("gopher://example.com/0/dir/file.txt?q=1")
+    root = uri.root
+    assert root.item_type == "1"
+    assert root.selector == ""
+    assert root.query is None
+    assert str(root) == "gopher://example.com/1"
+
+
+def test_gopher_uri_resolve_absolute_and_error() -> None:
+    base = GopherURI("gopher://example.com/1/dir/foo")
+    resolved = base.resolve("gopher://other.com/0/bar.txt")
+    assert resolved.host == "other.com"
+    assert resolved.path == "/0/bar.txt"
+
+    with pytest.raises(URIError, match="Failed to resolve relative URI"):
+        base.resolve("gopher://example.com:999999999999999999999999/")
+
+
+def test_gopher_uri_length_and_limits() -> None:
+    uri = GopherURI("gopher://example.com/1")
+    assert len(uri) == len("gopher://example.com/1")
+    assert not uri.is_too_long
+    assert uri.bytes_left == GopherURI.MAXIMUM_LENGTH - len(uri)
+
+    long_selector = "a" * (GopherURI.MAXIMUM_LENGTH + 10)
+    long_uri = GopherURI(f"gopher://example.com/1/{long_selector}")
+    assert long_uri.is_too_long
+    assert long_uri.bytes_left == 0
+
+
+def test_gopher_uri_repr() -> None:
+    uri = GopherURI("gopher://example.com/1")
+    assert repr(uri) == "GopherURI('gopher://example.com/1')"
+
+
+def test_gopher_uri_equality_edge_cases() -> None:
+    uri = GopherURI("gopher://example.com/1")
+    assert uri != "not a valid gopher uri ://"
+    assert uri != 123
