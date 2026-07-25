@@ -1,10 +1,6 @@
 """Command-line interface entry point for the port70 Gopher client."""
 
 ##############################################################################
-# Future imports.
-from __future__ import annotations
-
-##############################################################################
 # Python imports.
 import argparse
 import asyncio

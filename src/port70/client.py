@@ -1,7 +1,5 @@
 """Async Gopher protocol client implementation."""
 
-from __future__ import annotations
-
 ##############################################################################
 # Python imports.
 import asyncio
