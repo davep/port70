@@ -99,15 +99,17 @@ class Client:
                     raw_bytes = await self._send_and_receive(host, port, command_bytes)
             else:
                 raw_bytes = await self._send_and_receive(host, port, command_bytes)
-        except (TimeoutError, builtins.TimeoutError) as e:
+        except (TimeoutError, builtins.TimeoutError) as error:
             elapsed = time.monotonic() - start_time
             raise TimeoutError(
                 f"Request to {host}:{port} timed out after {elapsed:.2f}s"
-            ) from e
+            ) from error
         except ConnectionError:
             raise
-        except Exception as e:
-            raise ConnectionError(f"Failed to connect to {host}:{port}: {e}") from e
+        except Exception as error:
+            raise ConnectionError(
+                f"Failed to connect to {host}:{port}: {error}"
+            ) from error
 
         return Response(
             uri=gopher_uri, raw_bytes=raw_bytes, encoding=effective_encoding
@@ -117,8 +119,10 @@ class Client:
         """Open TCP connection, send payload, and read response to EOF."""
         try:
             reader, writer = await asyncio.open_connection(host, port)
-        except Exception as e:
-            raise ConnectionError(f"Failed to connect to {host}:{port}: {e}") from e
+        except Exception as error:
+            raise ConnectionError(
+                f"Failed to connect to {host}:{port}: {error}"
+            ) from error
 
         try:
             writer.write(payload)
@@ -131,10 +135,10 @@ class Client:
                     break
                 chunks.append(chunk)
             return b"".join(chunks)
-        except Exception as e:
+        except Exception as error:
             raise ConnectionError(
-                f"Error reading response from {host}:{port}: {e}"
-            ) from e
+                f"Error reading response from {host}:{port}: {error}"
+            ) from error
         finally:
             writer.close()
             with suppress(Exception):

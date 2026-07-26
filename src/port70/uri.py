@@ -144,8 +144,8 @@ class GopherURI:
             self._path = f"/{self._item_type}{self._selector}"
         except URIError:
             raise
-        except Exception as e:
-            raise URIError(f"Failed to parse URI: {e}") from e
+        except Exception as error:
+            raise URIError(f"Failed to parse URI: {error}") from error
 
     _KNOWN_SCHEMES: Final[set[str]] = {
         scheme
@@ -351,10 +351,10 @@ class GopherURI:
             resolved_http = urljoin(base_http, relative_http)
             resolved_gopher = resolved_http.replace("https://", GOPHER_PREFIX, 1)
             return self.__class__(resolved_gopher)
-        except Exception as e:
+        except Exception as error:
             raise URIError(
-                f"Failed to resolve relative URI '{relative_uri}' against base '{base_str}': {e}"
-            ) from e
+                f"Failed to resolve relative URI '{relative_uri}' against base '{base_str}': {error}"
+            ) from error
 
     @cached_property
     def bytes_left(self) -> int:

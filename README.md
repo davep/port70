@@ -52,8 +52,8 @@ async def main():
             print(f"Content length: {len(response.content)} bytes")
             print("--- Response Text ---")
             print(response.text)
-        except Port70Error as e:
-            print(f"Request failed: {e}")
+        except Port70Error as error:
+            print(f"Request failed: {error}")
 
 if __name__ == "__main__":
     asyncio.run(main())

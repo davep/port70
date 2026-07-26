@@ -107,11 +107,11 @@ async def run_cli(
                     sys.stdout.write("\n")
             sys.stdout.flush()
             return 0
-    except (URIError, ConnectionError, TimeoutError, Port70Error) as e:
-        sys.stderr.write(f"port70: error: {e}\n")
+    except (URIError, ConnectionError, TimeoutError, Port70Error) as error:
+        sys.stderr.write(f"port70: error: {error}\n")
         return 1
-    except Exception as e:  # noqa: BLE001
-        sys.stderr.write(f"port70: unexpected error: {e}\n")
+    except Exception as error:  # noqa: BLE001
+        sys.stderr.write(f"port70: unexpected error: {error}\n")
         return 1
 
 
