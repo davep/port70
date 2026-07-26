@@ -1,6 +1,6 @@
 [project]
 name = "port70"
-version = "0.0.1"
+version = "0.1.0"
 description = "An async-first, fully-typed client library for the Gopher protocol (RFC 1436 / RFC 4266)."
 readme = "README.md"
 authors = [
