@@ -5,6 +5,7 @@
 import asyncio
 import builtins
 import time
+from contextlib import suppress
 from typing import Final, Self
 
 ##############################################################################
@@ -136,10 +137,8 @@ class Client:
             ) from e
         finally:
             writer.close()
-            try:
+            with suppress(Exception):
                 await writer.wait_closed()
-            except Exception:  # noqa: BLE001, S110
-                pass
 
     async def __aenter__(self) -> Self:
         return self
