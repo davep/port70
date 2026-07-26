@@ -1,5 +1,12 @@
 # Port70 ChangeLog
 
+## v0.1.1
+
+**Released: 2026-07-26**
+
+- Added missing typed library marker.
+  ([#2](https://github.com/davep/port70/pull/2))
+
 ## v0.1.0
 
 **Released: 2026-07-26**
