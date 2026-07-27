@@ -1,5 +1,12 @@
 # Port70 ChangeLog
 
+## v0.1.2
+
+**Released: 2026-07-27**
+
+- Fixed double-escaping of the query component of the URI.
+  ([#3](https://github.com/davep/port70/pull/3))
+
 ## v0.1.1
 
 **Released: 2026-07-26**
