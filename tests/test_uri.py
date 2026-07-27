@@ -65,6 +65,11 @@ def test_gopher_uri_with_query() -> None:
     assert new_uri.query == "asyncio"
     assert new_uri.request_string == "/v2/vs\tasyncio\r\n"
 
+    spaced_uri = GopherURI("gopher://example.com/").with_query("hello world")
+    assert spaced_uri.query == "hello world"
+    assert str(spaced_uri) == "gopher://example.com/1?hello%20world"
+    assert repr(spaced_uri) == "GopherURI('gopher://example.com/1?hello%20world')"
+
 
 def test_gopher_uri_immutable_replace() -> None:
     uri = GopherURI("gopher://example.com/1")
