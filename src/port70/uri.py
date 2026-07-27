@@ -369,9 +369,7 @@ class GopherURI:
     def __str__(self) -> str:
         port_str = f":{self._port}" if self._port != GOPHER_DEFAULT_PORT else ""
         query_str = (
-            f"?{quote(self._query, safe='~()*!.\'')}"
-            if self._query is not None
-            else ""
+            f"?{quote(self._query, safe="~()*!.'")}" if self._query is not None else ""
         )
         selector_quoted = quote(self._selector)
         return f"{GOPHER_PREFIX}{self._host}{port_str}/{self._item_type}{selector_quoted}{query_str}"
