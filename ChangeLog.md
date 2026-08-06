@@ -1,5 +1,11 @@
 # Port70 ChangeLog
 
+## v1.0.0
+
+**Released: 2026-08-06**
+
+- No changes; simply bumping to stable.
+
 ## v0.1.2
 
 **Released: 2026-07-27**
