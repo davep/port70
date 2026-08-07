@@ -35,7 +35,7 @@ from .uri import (
 )
 
 ##############################################################################
-#
+# Exports.
 __all__ = [
     "DEFAULT_ITEM_TYPE",
     "DEFAULT_TIMEOUT",
